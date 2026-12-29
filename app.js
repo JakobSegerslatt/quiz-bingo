@@ -154,6 +154,7 @@ function showBall(n) {
 /** Calls draw(0..1) every frame. Never settles once the roll is aborted, so nothing after it runs. */
 function tween(ms, signal, draw) {
   return new Promise((done) => {
+    draw(0); // Before the next paint, or the ball flashes at its resting place.
     const start = performance.now();
     requestAnimationFrame(function frame(now) {
       if (signal.aborted) return;
