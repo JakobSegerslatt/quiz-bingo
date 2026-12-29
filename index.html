@@ -3,42 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quiz Bingo</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎱</text></svg>">
+  <title>Quiz bingo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23E8A317%22/><path d=%22M4 0v16a12 12 0 0 0 24 0V0%22 fill=%22none%22 stroke=%22%233B1C12%22 stroke-width=%225%22/><circle cx=%2216%22 cy=%2216%22 r=%228%22 fill=%22%23D4491C%22/></svg>">
+  <link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main id="setup" hidden>
-    <h1>Quiz Bingo</h1>
-    <form id="setup-form">
-      <label>From <input name="min" type="number" value="1" required></label>
-      <label>To <input name="max" type="number" value="25" required></label>
-      <button type="submit">Start</button>
-    </form>
-    <button id="resume" class="link" hidden>Resume current bingo</button>
-  </main>
+  <svg id="stripes" aria-hidden="true"></svg>
 
-  <main id="game" hidden>
-    <header>
-      <span id="range"></span>
-      <button id="new" class="link">New bingo</button>
-    </header>
-    <div class="drum-wrap">
-      <div id="drum" class="drum">
-        <span class="ball"></span><span class="ball"></span><span class="ball"></span>
-        <span class="ball"></span><span class="ball"></span><span class="ball"></span>
+  <main id="setup">
+    <h1>Quiz<br>bingo</h1>
+    <form id="setup-form" class="big-ball" novalidate>
+      <div class="fields">
+        <label>From <input name="min" type="number" inputmode="numeric" value="1" aria-describedby="error"></label>
+        <label>To <input name="max" type="number" inputmode="numeric" value="25" aria-describedby="error"></label>
       </div>
-      <div class="stand"></div>
+      <button class="primary">Start</button>
+      <p id="error" role="alert"></p>
+    </form>
+    <div id="saved">
+      <button id="resume" type="button" class="primary">Resume</button>
+      <p id="saved-text"></p>
     </div>
-    <div id="current" class="current"></div>
-    <button id="roll">Roll the tombola</button>
   </main>
 
-  <footer id="history-bar" hidden>
-    <h2>Drawn <span id="count"></span></h2>
-    <ol id="history"></ol>
-  </footer>
+  <main id="game" aria-label="Quiz bingo" hidden>
+    <canvas id="tombola" aria-hidden="true"></canvas>
+    <p id="range"></p>
+    <button id="roll" type="button" class="primary"></button>
+    <button id="new" type="button">New bingo</button>
+    <section id="rack" aria-label="Drawn numbers">
+      <p id="count"></p>
+      <ol id="history"></ol>
+    </section>
+    <div id="ball" class="big-ball" aria-hidden="true"></div>
+    <p id="announce" aria-live="polite"></p>
+  </main>
 
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
