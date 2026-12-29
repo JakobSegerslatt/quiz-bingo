@@ -141,40 +141,41 @@ export function createTombola(canvas) {
   }
 
   function draw() {
-    const chocolate = color('chocolate');
-    const burnt = color('burnt');
-    const blush = color('blush');
+    const ink = color('ink');
+    const pink = color('pink');
+    const gold = color('gold');
+    const champagne = color('champagne');
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height - floor * scale);
     ctx.lineCap = 'round';
 
     for (const side of [-1, 1]) {
-      line(0, 0, side * 0.68, floor - 0.07, 0.14, chocolate);
-      line(side * 0.54, floor - 0.07, side * 0.82, floor - 0.07, 0.14, chocolate);
+      line(0, 0, side * 0.68, floor - 0.07, 0.14, gold);
+      line(side * 0.54, floor - 0.07, side * 0.82, floor - 0.07, 0.14, gold);
     }
-    circle(0, 0, 1.02, burnt);
-    circle(0, 0, INNER, chocolate);
+    circle(0, 0, 1.02, pink);
+    circle(0, 0, INNER, ink);
 
     ctx.save();
     ctx.rotate(angle);
     for (let k = 0; k < PADDLES; k++) {
-      line(PADDLE_FROM, 0, INNER, 0, PADDLE_WIDTH * 2, burnt);
+      line(PADDLE_FROM, 0, INNER, 0, PADDLE_WIDTH * 2, pink);
       ctx.rotate((2 * Math.PI) / PADDLES);
     }
     for (let k = 0; k < 24; k++) {
-      circle(0.975, 0, 0.022, blush);
+      circle(0.975, 0, 0.022, champagne);
       ctx.rotate(Math.PI / 12);
     }
-    line(0, 0, 1.2, 0, 0.07, color('avocado'));
-    circle(0, 0, 0.09, color('avocado'));
-    circle(1.2, 0, 0.09, color('avocado'));
+    line(0, 0, 1.2, 0, 0.07, gold);
+    circle(0, 0, 0.09, gold);
+    circle(1.2, 0, 0.09, gold);
     ctx.restore();
 
     ctx.textAlign = 'center';
     for (const b of balls) {
-      circle(b.x, b.y, r, chocolate);
-      circle(b.x, b.y, r * 0.95, blush);
+      circle(b.x, b.y, r, ink);
+      circle(b.x, b.y, r * 0.95, champagne);
       ctx.save();
       ctx.translate(b.x, b.y);
       ctx.rotate(b.a);
@@ -182,7 +183,7 @@ export function createTombola(canvas) {
       ctx.scale(0.01, 0.01);
       const size = r * 100 * (String(b.n).length > 2 ? 0.8 : 1.15);
       ctx.font = `${size}px Caprasimo`;
-      ctx.fillStyle = chocolate;
+      ctx.fillStyle = ink;
       ctx.fillText(b.n, 0, size * 0.35);
       ctx.restore();
     }

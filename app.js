@@ -1,10 +1,12 @@
+import { createFireworks } from './fireworks.js';
 import { createTombola } from './tombola.js';
 
 const KEY = 'quiz-bingo';
-const STRIPES = ['chocolate', 'burnt', 'tangerine', 'avocado'];
+const STRIPES = ['gold', 'tangerine', 'pink', 'violet'];
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const tombola = createTombola($('tombola'));
+const fireworks = createFireworks($('fireworks'));
 
 let phase = 'setup'; // setup | ready | rolling | finished
 let game = load();
@@ -235,7 +237,9 @@ async function rollTombola() {
   tombola.sync(undrawn(), total(), !calm.matches);
   go(game.drawn.length === total() ? 'finished' : 'ready');
   $('announce').textContent = phase === 'finished' ? `${number}. All ${total()} numbers are drawn.` : `${number}`;
-  if (!calm.matches) dropIntoRack();
+  if (calm.matches) return;
+  fireworks.launch(stage);
+  dropIntoRack();
 }
 
 function dropIntoRack() {
@@ -284,6 +288,7 @@ $('roll').addEventListener('click', rollTombola);
 $('new').addEventListener('click', () => {
   roll?.abort();
   tombola.stop();
+  fireworks.stop();
   go('setup');
 });
 document.addEventListener('keydown', (e) => {
