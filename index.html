@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz Bingo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎱</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="setup" hidden>
+    <h1>Quiz Bingo</h1>
+    <form id="setup-form">
+      <label>From <input name="min" type="number" value="1" required></label>
+      <label>To <input name="max" type="number" value="25" required></label>
+      <button type="submit">Start</button>
+    </form>
+    <button id="resume" class="link" hidden>Resume current bingo</button>
+  </main>
+
+  <main id="game" hidden>
+    <header>
+      <span id="range"></span>
+      <button id="new" class="link">New bingo</button>
+    </header>
+    <div class="drum-wrap">
+      <div id="drum" class="drum">
+        <span class="ball"></span><span class="ball"></span><span class="ball"></span>
+        <span class="ball"></span><span class="ball"></span><span class="ball"></span>
+      </div>
+      <div class="stand"></div>
+    </div>
+    <div id="current" class="current"></div>
+    <button id="roll">Roll the tombola</button>
+  </main>
+
+  <footer id="history-bar" hidden>
+    <h2>Drawn <span id="count"></span></h2>
+    <ol id="history"></ol>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
