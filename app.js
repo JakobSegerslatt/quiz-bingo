@@ -41,8 +41,8 @@ function save() {
 /* Stage geometry. The stripes run in from the left as a shelf, drop over a crest and cradle the big ball. */
 
 function measure() {
-  const w = innerWidth;
-  const h = innerHeight;
+  // Not innerWidth: after a rotation, mobile browsers stretch it to fit the old layout.
+  const { clientWidth: w, clientHeight: h } = document.body;
   const setup = phase === 'setup';
   if (w >= h) {
     const u = Math.min(w / 1366, h / 768);
@@ -123,6 +123,7 @@ function go(next) {
   }
   if (phase === 'setup') renderSetup();
   else renderGame();
+  keepAwake();
 }
 
 function renderSetup() {
@@ -294,6 +295,39 @@ $('new').addEventListener('click', () => {
   fireworks.stop();
   go('setup');
 });
+
+/* Casting from a phone: fill the screen, turn it sideways and keep it awake */
+
+let wakeLock;
+
+async function keepAwake() {
+  const wanted = () => phase !== 'setup' && document.visibilityState === 'visible';
+  if (!wanted()) {
+    wakeLock?.release();
+    wakeLock = null;
+  } else if (!wakeLock) {
+    // Set before the await so that overlapping calls ask only once.
+    wakeLock = { release() {} };
+    wakeLock = await navigator.wakeLock?.request('screen').catch(() => null);
+    if (!wanted()) keepAwake();
+  }
+}
+
+async function toggleFullscreen() {
+  $('roll').focus({ preventScroll: true });
+  if (document.fullscreenElement) return document.exitFullscreen();
+  try {
+    await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+    await screen.orientation.lock('landscape');
+  } catch { /* laptops cannot lock the orientation */ }
+}
+
+$('fullscreen').hidden = !document.fullscreenEnabled;
+$('fullscreen').addEventListener('click', toggleFullscreen);
+document.addEventListener('fullscreenchange', () => {
+  $('fullscreen').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+});
+document.addEventListener('visibilitychange', keepAwake);
 
 /* Bingo cards */
 
