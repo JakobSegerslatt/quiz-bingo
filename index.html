@@ -21,8 +21,9 @@
       <button class="primary">Start</button>
       <p id="error" role="alert"></p>
     </form>
-    <div id="saved">
+    <div id="extras">
       <button id="resume" type="button" class="primary">Resume</button>
+      <button id="open-cards" type="button" class="primary">Bingo card</button>
       <p id="saved-text"></p>
     </div>
   </main>
@@ -32,7 +33,7 @@
     <canvas id="tombola" aria-hidden="true"></canvas>
     <p id="range"></p>
     <button id="roll" type="button" class="primary"></button>
-    <button id="new" type="button">New bingo</button>
+    <button id="new" type="button" class="link">New bingo</button>
     <section id="rack" aria-label="Drawn numbers">
       <p id="count"></p>
       <ol id="history"></ol>
@@ -40,6 +41,16 @@
     <div id="ball" class="big-ball" aria-hidden="true"></div>
     <p id="announce" aria-live="polite"></p>
   </main>
+
+  <dialog id="cards" aria-labelledby="cards-title">
+    <form id="cards-form" novalidate>
+      <h2 id="cards-title">Bingo cards</h2>
+      <label>Players <input name="players" type="number" inputmode="numeric" value="10" aria-describedby="cards-status"></label>
+      <button class="primary">Download PDF</button>
+      <p id="cards-status" role="status"></p>
+      <button id="close-cards" type="button" class="link">Close</button>
+    </form>
+  </dialog>
 
   <script type="module" src="app.js"></script>
 </body>

@@ -1,3 +1,4 @@
+import { cardsPdf } from './cards.js';
 import { createFireworks } from './fireworks.js';
 import { createTombola } from './tombola.js';
 
@@ -125,8 +126,9 @@ function go(next) {
 }
 
 function renderSetup() {
-  $('saved').hidden = !game;
-  if (game) $('saved-text').textContent = `Numbers ${game.min} to ${game.max}, ${game.drawn.length} drawn.\nStart replaces this game.`;
+  $('resume').hidden = !game;
+  $('saved-text').hidden = !game;
+  if (game) $('saved-text').textContent = `Numbers ${game.min} to ${game.max}, ${game.drawn.length} drawn. Start replaces this game.`;
 }
 
 function renderGame() {
@@ -292,6 +294,38 @@ $('new').addEventListener('click', () => {
   fireworks.stop();
   go('setup');
 });
+
+/* Bingo cards */
+
+const MAX_PLAYERS = 200;
+const cardsHint = 'Numbers 1 to 25, one card per A4 page.';
+
+$('open-cards').addEventListener('click', () => {
+  $('cards-status').textContent = cardsHint;
+  $('cards').showModal();
+  $('cards-form').elements.players.select();
+});
+$('close-cards').addEventListener('click', () => $('cards').close());
+$('cards').addEventListener('click', (e) => { if (e.target === $('cards')) $('cards').close(); });
+$('cards-form').addEventListener('input', () => { $('cards-status').textContent = cardsHint; });
+$('cards-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const field = e.target.elements.players;
+  const players = field.valueAsNumber;
+  if (!Number.isInteger(players) || players < 1 || players > MAX_PLAYERS) {
+    $('cards-status').textContent = `Use a whole number from 1 to ${MAX_PLAYERS}.`;
+    return field.focus();
+  }
+  try {
+    const url = URL.createObjectURL(await cardsPdf(players));
+    Object.assign(document.createElement('a'), { href: url, download: 'bingo-cards.pdf' }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    $('cards-status').textContent = `Downloaded ${players} ${players === 1 ? 'card' : 'cards'}.`;
+  } catch {
+    $('cards-status').textContent = 'The PDF could not be made. Check the connection and try again.';
+  }
+});
+
 document.addEventListener('keydown', (e) => {
   if (phase === 'setup' || (e.key !== ' ' && e.key !== 'Enter')) return;
   if (e.repeat) e.preventDefault();

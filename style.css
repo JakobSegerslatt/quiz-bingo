@@ -63,7 +63,7 @@ button { cursor: pointer; }
   outline-offset: 4px;
 }
 
-#setup-form :focus-visible { outline-color: var(--ink); }
+form :focus-visible { outline-color: var(--ink); }
 
 input:focus-visible { outline-offset: 0; }
 
@@ -100,7 +100,7 @@ h1 {
   letter-spacing: -.02em;
 }
 
-#setup-form {
+#setup-form, #cards-form {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -129,7 +129,7 @@ input {
 
 input::-webkit-inner-spin-button { display: none; }
 
-#setup-form .primary {
+form .primary {
   background: var(--ink);
   color: var(--champagne);
   padding: .5em 1.6em .56em;
@@ -147,22 +147,65 @@ input::-webkit-inner-spin-button { display: none; }
   text-wrap: balance;
 }
 
-#saved {
+#extras {
   position: absolute;
   left: calc(var(--u) * 72);
-  bottom: calc(var(--u) * 52);
+  bottom: calc(var(--u) * 34);
   display: flex;
-  align-items: center;
-  gap: calc(var(--u) * 24);
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 14) calc(var(--u) * 16);
   font-size: calc(var(--u) * 21);
 }
 
-#saved .primary {
+#extras .primary {
   padding: .5em 1.2em .56em;
   font-size: calc(var(--u) * 28);
 }
 
-#saved p { white-space: pre-line; }
+#extras p { flex-basis: 100%; }
+#open-cards { background: var(--violet); color: var(--champagne); }
+#open-cards:hover { background: #8B5AD8; }
+
+/* Bingo cards dialog: a ball ringed by the stripes */
+#cards {
+  --ring: calc(var(--u) * 14);
+  width: calc(var(--u) * 500);
+  height: calc(var(--u) * 500);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  overflow: visible;
+  background: var(--champagne);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 var(--ring) var(--gold),
+    0 0 0 calc(var(--ring) * 2) var(--tangerine),
+    0 0 0 calc(var(--ring) * 3) var(--pink),
+    0 0 0 calc(var(--ring) * 4) var(--violet);
+}
+
+#cards::backdrop { background: rgb(17 18 63 / .85); }
+#cards[open] { animation: pop .35s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } }
+
+#cards-form { height: 100%; gap: calc(var(--u) * 16); }
+
+h2 {
+  margin: 0;
+  font: 400 calc(var(--u) * 44)/1 Caprasimo, serif;
+}
+
+#cards label { justify-items: center; }
+#cards .primary { padding-inline: 1.2em; font-size: calc(var(--u) * 30); }
+
+#cards-status {
+  width: 62%;
+  min-height: 2.4em;
+  font-size: calc(var(--u) * 19);
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
 
 /* Game page */
 #tombola {
@@ -198,10 +241,7 @@ input::-webkit-inner-spin-button { display: none; }
   color: var(--champagne);
 }
 
-#new {
-  position: absolute;
-  right: calc(var(--u) * 20);
-  bottom: calc(var(--rack) + var(--u) * 12);
+.link {
   padding: .4em 0;
   border: 0;
   background: none;
@@ -209,6 +249,12 @@ input::-webkit-inner-spin-button { display: none; }
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
+}
+
+#new {
+  position: absolute;
+  right: calc(var(--u) * 20);
+  bottom: calc(var(--rack) + var(--u) * 12);
 }
 
 #ball {
@@ -288,18 +334,31 @@ input::-webkit-inner-spin-button { display: none; }
   label { font-size: calc(var(--u) * 20); }
   .fields { gap: calc(var(--u) * 14); }
   #setup-form { gap: calc(var(--u) * 16); }
-  #setup-form .primary { font-size: calc(var(--u) * 28); }
+  form .primary { font-size: calc(var(--u) * 28); }
   #error { font-size: calc(var(--u) * 16); top: 83%; }
 
-  #saved {
+  #extras {
     left: 0;
     right: 0;
     bottom: calc(var(--u) * 24);
-    flex-direction: column-reverse;
-    gap: calc(var(--u) * 14);
+    justify-content: center;
+    gap: calc(var(--u) * 12);
     font-size: calc(var(--u) * 17);
     text-align: center;
   }
+
+  #extras .primary { font-size: calc(var(--u) * 24); }
+
+  #cards {
+    --ring: calc(var(--u) * 7);
+    width: calc(var(--u) * 324);
+    height: calc(var(--u) * 324);
+  }
+
+  #cards-form { gap: calc(var(--u) * 10); }
+  h2 { font-size: calc(var(--u) * 28); }
+  #cards .primary { font-size: calc(var(--u) * 23); }
+  #cards-status { width: 72%; font-size: calc(var(--u) * 16); }
 
   #range { font-size: calc(var(--u) * 44); }
   #roll { left: 50%; bottom: calc(var(--rack) + var(--u) * 20); font-size: calc(var(--u) * 28); }
@@ -318,5 +377,5 @@ input::-webkit-inner-spin-button { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #stripes path { animation: none; }
+  #stripes path, #cards[open] { animation: none; }
 }
